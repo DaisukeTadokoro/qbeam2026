@@ -47,8 +47,15 @@ h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:900;text-wrap:b
 h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}
 .note{font-size:14px;color:var(--mute)}
 ol.prog{list-style:none;margin:0;padding:0}
-.prog li{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,12em);gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
-.slot{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
+.prog li{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,12em);gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.slot{font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;padding-top:3px;font-family:"Hanken Grotesk","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+.prog li.brk{padding:12px 0;background:var(--card);border-bottom-color:transparent;margin:6px 0;border-radius:10px}
+.prog li.brk>*:first-child{padding-left:14px}
+.prog li.brk .slot,.prog li.brk h3,.prog li.brk p{color:var(--mute)}
+.prog li.brk h3{font-size:16px;font-weight:500;display:inline}
+.prog li.brk p{display:inline;margin-left:10px}
+.prog li.tour .slot{color:var(--accent)}
+.prog li.tour h3{color:var(--accent)}
 .slot b{display:block;width:10px;height:10px;border-radius:50%;background:var(--beam);margin-bottom:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--beam) 22%,transparent)}
 .prog h3{font-size:clamp(17px,1.7vw,20px);font-weight:700;line-height:1.5;text-wrap:pretty}
 .prog p{margin:6px 0 0;font-size:15px;color:var(--mute);line-height:1.5}
@@ -65,9 +72,11 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:760px){
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
  .fig{max-width:340px;order:2}
- .prog li{grid-template-columns:2.2em minmax(0,1fr)}
- .slot{font-size:0}
- .who{grid-column:2;text-align:left;font-size:16px}
+ .prog li{grid-template-columns:minmax(0,1fr);gap:4px}
+ .slot{display:flex;align-items:center;gap:10px}
+ .slot b{margin:0}
+ .who{text-align:left;font-size:16px}
+ .prog li.brk p{display:block;margin:0}
  .info{grid-template-columns:minmax(0,1fr)}
 }
 </style>
@@ -107,7 +116,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 <main>
  <section class="band">
   <div class="wrap">
-   <div class="sec-h"><h2>プログラム</h2><span class="note">講演時刻・順序は調整中です</span></div>
+   <div class="sec-h"><h2>プログラム</h2><span class="note">2026年12月15日（火）</span></div>
    <ol class="prog" id="prog"></ol>
   </div>
  </section>
@@ -138,20 +147,23 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 <script>
 {
 const talks=[
- ["核融合研究から広がるイオンビーム利用 ― 核融合科学研究所の加速器と共同研究","Ion Beam Applications in Fusion Research and Beyond: Accelerator Facilities and Collaborative Research at NIFS","矢嶋美幸"],
- ["電子シンクロトロンからの量子ビーム","Quantum Beams from Electron Synchrotron","加藤政博"],
- ["宇宙環境を想定した分子動力学シミュレーションによる生体分子の生成過程","Formation processes of biomolecules studied by molecular dynamics simulations under space-environment conditions","中村浩章"],
- ["レーザープラズマ相互作用が切り拓く高効率シリコン太陽電池の開発","Development of high-efficiency silicon solar cells by laser-plasma interaction","草場光博"],
- ["木材の利用拡大に向けた量子ビーム活用事例 ― 電子線による改質処理と放射光による構造解析 ―","Quantum Beam Applications toward Broader Wood Utilization — Electron-Beam Modification and Synchrotron-Based Structural Analysis —","田中聡一"],
- ["核融合研におけるレーザー開発研究およびレーザー加工設備の紹介","Overview of Laser Development Research and Laser Processing Facilities at NIFS","上原日和"],
- ["光誘起フォノン励起による材料特性制御の究極的省エネルギー手法を探る","Finding the ultimate energy-efficient way to control material properties through light-induced phonon excitations","Ju Yoon Hnin Bo"],
- ["ソフトマターおよび生体分子における構造形成に関する分子動力学研究","Molecular Dynamics Study on Structure Formation in Soft Matter and Biomolecules","藤原進"],
- ["量子ビームが実現する結晶性PET酵素分解","Quantum beam-assisted enzymatic degradation of crystalline PET","田所大輔"],
- ["持続可能な未来への「WHY？」：徳島県上勝町のゼロ・ウェイストアクションの実践","Seeking the “WHY?” for a Sustainable Future: Practices of Zero Waste Actions in Kamikatsu","大塚桃菜"],
- 
+ ["9:00–9:20","核融合研究から広がるイオンビーム利用 ― 核融合科学研究所の加速器と共同研究","Ion Beam Applications in Fusion Research and Beyond: Accelerator Facilities and Collaborative Research at NIFS","矢嶋美幸"],
+ ["9:20–9:40","電子シンクロトロンからの量子ビーム","Quantum Beams from Electron Synchrotron","加藤政博"],
+ ["9:40–10:00","宇宙環境を想定した分子動力学シミュレーションによる生体分子の生成過程","Formation processes of biomolecules studied by molecular dynamics simulations under space-environment conditions","中村浩章"],
+ ["10:00–10:20","休憩","Coffee break"],
+ ["10:20–10:40","レーザープラズマ相互作用が切り拓く高効率シリコン太陽電池の開発","Development of high-efficiency silicon solar cells by laser-plasma interaction","草場光博"],
+ ["10:40–11:30","木材の利用拡大に向けた量子ビーム活用事例 ― 電子線による改質処理と放射光による構造解析 ―","Quantum Beam Applications toward Broader Wood Utilization — Electron-Beam Modification and Synchrotron-Based Structural Analysis —","田中聡一"],
+ ["11:30–12:30","昼食","Lunch break"],
+ ["12:30–12:50","核融合研におけるレーザー開発研究およびレーザー加工設備の紹介","Overview of Laser Development Research and Laser Processing Facilities at NIFS","上原日和"],
+ ["12:50–13:10","光誘起フォノン励起による材料特性制御の究極的省エネルギー手法を探る","Finding the ultimate energy-efficient way to control material properties through light-induced phonon excitations","Ju Yoon Hnin Bo"],
+ ["13:10–13:30","ソフトマターおよび生体分子における構造形成に関する分子動力学研究","Molecular Dynamics Study on Structure Formation in Soft Matter and Biomolecules","藤原進"],
+ ["13:30–13:50","休憩","Coffee break"],
+ ["13:50–14:30","量子ビームが実現する結晶性PET酵素分解","Quantum beam-assisted enzymatic degradation of crystalline PET","田所大輔"],
+ ["14:30–15:30","持続可能な未来への「WHY？」：徳島県上勝町のゼロ・ウェイストアクションの実践","Seeking the “WHY?” for a Sustainable Future: Practices of Zero Waste Actions in Kamikatsu","大塚桃菜"],
+ ["15:30–17:00","施設見学","Facility tour","",true]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("prog").innerHTML=talks.map((t,i)=>`<li><div class="slot"><b></b>調整中</div><div><h3>${esc(t[0])}</h3><p class="en">${esc(t[1])}</p></div><div class="who">${esc(t[2])}<span> 氏</span></div></li>`).join("");
+document.getElementById("prog").innerHTML=talks.map(t=>t[3]?`<li><div class="slot"><b></b>${esc(t[0])}</div><div><h3>${esc(t[1])}</h3><p class="en">${esc(t[2])}</p></div><div class="who">${esc(t[3])}<span> 氏</span></div></li>`:`<li class="${t[4]?'tour':'brk'}"><div class="slot">${esc(t[0])}</div><div><h3>${esc(t[1])}</h3><p class="en">${esc(t[2])}</p></div></li>`).join("");
 const g=document.getElementById("lines");let s="";
 for(let i=0;i<10;i++){const a=(i/10)*2*Math.PI-Math.PI/2,r=112,L=95;
  const x=200+r*Math.cos(a),y=200+r*Math.sin(a),dx=-Math.sin(a),dy=Math.cos(a);
