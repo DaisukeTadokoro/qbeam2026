@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子ビーム科学研究会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, quiet, academic workshop notice
+   IDEA: a synchrotron storage ring whose beamlines are the talks
+   PICTURE: ring with ten tangential beamlines, one moving electron bunch
+   COLOUR and TYPE: deep ring-hall blue, beam cyan, coral accent; Zen Kaku Gothic New + Noto Sans JP + Hanken Grotesk
+   LAYOUT: hero band (title/date left over ring picture), program list, venue, footer */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0a1633);
+ --ink:light-dark(#12203f,#e8eefc);
+ --mute:light-dark(#5a6684,#9eabc8);
+ --line:light-dark(#dfe5f0,#22325a);
+ --hero:#0c1d45;--heroInk:#eef3ff;
+ --beam:#38d1f2;--accent:#ff6a55;
+ --card:light-dark(#f5f8fd,#101f45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.en{font-family:"Hanken Grotesk","Noto Sans JP",sans-serif}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;margin:0}
+.hero{background:var(--hero);color:var(--heroInk);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kind{font-size:15px;color:var(--beam);font-weight:500;margin:0 0 10px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;font-weight:900;text-wrap:balance}
+.sub{font-size:clamp(17px,1.8vw,21px);margin:14px 0 0;color:#c9d5f2;line-height:1.4}
+.when{margin-top:clamp(22px,3vw,36px);display:grid;gap:12px;border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
+.when div{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.when dt{font-size:13px;color:#9fb0d8;width:3.5em;flex:none}
+.when dd{margin:0;font-size:clamp(18px,2vw,22px);font-weight:500;white-space:nowrap}
+.when dd small{font-size:15px;color:#c9d5f2;font-weight:400}
+.fig{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.bunch{transform-origin:200px 200px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bunch{animation:none}}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+ol.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:4.5em minmax(0,1fr) minmax(0,12em);gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.slot{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:4px}
+.slot b{display:block;width:10px;height:10px;border-radius:50%;background:var(--beam);margin-bottom:8px;box-shadow:0 0 0 4px color-mix(in srgb,var(--beam) 22%,transparent)}
+.prog h3{font-size:clamp(17px,1.7vw,20px);font-weight:700;line-height:1.5;text-wrap:pretty}
+.prog p{margin:6px 0 0;font-size:15px;color:var(--mute);line-height:1.5}
+.who{font-size:18px;font-weight:500;text-align:right;padding-top:2px}
+.who span{font-size:14px;color:var(--mute);margin-left:2px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.box{background:var(--card);border-radius:14px;padding:24px}
+.box h3{font-size:18px;margin-bottom:10px}
+.box p{margin:4px 0}
+.box .tbd{color:var(--mute)}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-size:13px;padding:2px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .fig{max-width:340px;order:2}
+ .prog li{grid-template-columns:2.2em minmax(0,1fr)}
+ .slot{font-size:0}
+ .who{grid-column:2;text-align:left;font-size:16px}
+ .info{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <p class="kind">研究会のご案内<span class="badge">テスト版</span></p>
+   <h1>量子ビーム科学を用いた<br>持続可能な開発</h1>
+   <p class="sub en">Sustainable Development using Quantum Beam Science</p>
+   <dl class="when">
+    <div><dt>日時</dt><dd>2026年12月15日（火）<small> 9:00–17:00</small></dd></div>
+    <div><dt>会場</dt><dd>自然科学研究機構 核融合科学研究所</dd></div>
+    <div><dt>講演</dt><dd>10件 <small>（日本語・英語題目併記）</small></dd></div>
+   </dl>
+  </div>
+  <div class="fig" aria-hidden="true">
+   <svg viewBox="0 0 400 400" id="ring">
+    <defs>
+     <radialGradient id="glow"><stop offset="0" stop-color="#38d1f2" stop-opacity=".35"/><stop offset="1" stop-color="#38d1f2" stop-opacity="0"/></radialGradient>
+     <linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#38d1f2" stop-opacity=".9"/><stop offset="1" stop-color="#38d1f2" stop-opacity="0"/></linearGradient>
+    </defs>
+    <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+    <g id="lines"></g>
+    <circle cx="200" cy="200" r="112" fill="none" stroke="#1f3a78" stroke-width="16"/>
+    <circle cx="200" cy="200" r="112" fill="none" stroke="#5a7fd0" stroke-width="2"/>
+    <circle cx="200" cy="200" r="104" fill="none" stroke="#2a4a92" stroke-width="1" stroke-dasharray="3 7"/>
+    <g class="bunch"><circle cx="312" cy="200" r="6" fill="#ff6a55"/><circle cx="312" cy="200" r="13" fill="#ff6a55" opacity=".25"/></g>
+    <text x="200" y="196" text-anchor="middle" fill="#c9d5f2" font-size="13" font-family="Hanken Grotesk,sans-serif">QUANTUM</text>
+    <text x="200" y="214" text-anchor="middle" fill="#c9d5f2" font-size="13" font-family="Hanken Grotesk,sans-serif">BEAM</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band">
+  <div class="wrap">
+   <div class="sec-h"><h2>プログラム</h2><span class="note">講演時刻・順序は調整中です</span></div>
+   <ol class="prog" id="prog"></ol>
+  </div>
+ </section>
+
+ <section class="band" style="padding-top:0">
+  <div class="wrap">
+   <div class="sec-h"><h2>開催情報</h2></div>
+   <div class="info">
+    <div class="box">
+     <h3>会場</h3>
+     <p>核融合科学研究所（NIFS）</p>
+     <p>岐阜県土岐市下石町322-6</p>
+     <p class="tbd">講義室・アクセス案内：調整中</p>
+    </div>
+    <div class="box">
+     <h3>参加・お問い合わせ</h3>
+     <p class="tbd">参加申込方法：調整中</p>
+     <p class="tbd">参加費：調整中</p>
+     <p class="tbd">問い合わせ先：調整中</p>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="band"><div class="wrap">研究会「量子ビーム科学を用いた持続可能な開発」 / Sustainable Development using Quantum Beam Science — 2026.12.15 核融合科学研究所</div></footer>
+
+<script>
+{
+const talks=[
+ ["核融合研究から広がるイオンビーム利用 ― 核融合科学研究所の加速器と共同研究","Ion Beam Applications in Fusion Research and Beyond: Accelerator Facilities and Collaborative Research at NIFS","矢嶋美幸"],
+ ["電子シンクロトロンからの量子ビーム","Quantum Beams from Electron Synchrotron","加藤政博"],
+ ["宇宙環境を想定した分子動力学シミュレーションによる生体分子の生成過程","Formation processes of biomolecules studied by molecular dynamics simulations under space-environment conditions","中村浩章"],
+ ["レーザープラズマ相互作用が切り拓く高効率シリコン太陽電池の開発","Development of high-efficiency silicon solar cells by laser-plasma interaction","草場光博"],
+ ["木材の利用拡大に向けた量子ビーム活用事例 ― 電子線による改質処理と放射光による構造解析 ―","Quantum Beam Applications toward Broader Wood Utilization — Electron-Beam Modification and Synchrotron-Based Structural Analysis —","田中聡一"],
+ ["核融合研におけるレーザー開発研究およびレーザー加工設備の紹介","Overview of Laser Development Research and Laser Processing Facilities at NIFS","上原日和"],
+ ["光誘起フォノン励起による材料特性制御の究極的省エネルギー手法を探る","Finding the ultimate energy-efficient way to control material properties through light-induced phonon excitations","Ju Yoon Hnin Bo"],
+ ["ソフトマターおよび生体分子における構造形成に関する分子動力学研究","Molecular Dynamics Study on Structure Formation in Soft Matter and Biomolecules","藤原進"],
+ ["量子ビームが実現する結晶性PET酵素分解","Quantum beam-assisted enzymatic degradation of crystalline PET","田所大輔"],
+ ["持続可能な未来への「WHY？」：徳島県上勝町のゼロ・ウェイストアクションの実践","Seeking the “WHY?” for a Sustainable Future: Practices of Zero Waste Actions in Kamikatsu","大塚桃菜"],
+ 
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("prog").innerHTML=talks.map((t,i)=>`<li><div class="slot"><b></b>調整中</div><div><h3>${esc(t[0])}</h3><p class="en">${esc(t[1])}</p></div><div class="who">${esc(t[2])}<span> 氏</span></div></li>`).join("");
+const g=document.getElementById("lines");let s="";
+for(let i=0;i<10;i++){const a=(i/10)*2*Math.PI-Math.PI/2,r=112,L=95;
+ const x=200+r*Math.cos(a),y=200+r*Math.sin(a),dx=-Math.sin(a),dy=Math.cos(a);
+ const x2=x+L*dx,y2=y+L*dy;
+ s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#38d1f2" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4.5" fill="#0c1d45" stroke="#38d1f2" stroke-width="2"/>`;}
+g.innerHTML=s;
+}
+</script>
+</body>
+</html>
